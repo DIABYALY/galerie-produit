@@ -1,0 +1,117 @@
+/* ===== 1. Couleurs (thème clair par défaut) ===== */
+:root {
+  --fond-page: #f7f5f0;
+  --fond-carte: #ffffff;
+  --texte: #1f2430;
+  --texte-doux: #5b6270;
+  --bordure: #e4e0d6;
+  --accent: #2b6cb0;
+}
+
+/* ===== 2. Couleurs du thème foncé ===== */
+[data-theme="fonce"] {
+  --fond-page: #14171f;
+  --fond-carte: #1e232e;
+  --texte: #f1f1f1;
+  --texte-doux: #a7aebb;
+  --bordure: #2e3544;
+  --accent: #7cb7ff;
+}
+
+/* ===== 3. Page ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--fond-page);
+  color: var(--texte);
+  transition: background 0.4s, color 0.4s; /* changement de thème en douceur */
+}
+
+.entete {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 20px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+h1 { margin: 0; font-size: 2rem; }
+
+#bouton-theme {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 10px 16px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--fond-carte);
+  color: var(--texte);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+#bouton-theme:hover { border-color: var(--accent); transform: scale(1.04); }
+#bouton-theme:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ===== 4. Grille des cartes ===== */
+.galerie {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+/* ===== 5. Une carte ===== */
+.carte {
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  overflow: hidden;
+  /* animation de fondu à l'arrivée */
+  opacity: 0;
+  animation: apparition 0.8s ease forwards;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.4s, border-color 0.4s;
+}
+
+/* les cartes apparaissent l'une après l'autre */
+.carte:nth-child(1) { animation-delay: 0.1s; }
+.carte:nth-child(2) { animation-delay: 0.4s; }
+.carte:nth-child(3) { animation-delay: 0.7s; }
+
+@keyframes apparition {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* effet au survol de la carte */
+.carte:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+
+.image {
+  height: 170px;
+  display: grid;
+  place-items: center;
+  font-size: 4rem;
+  background: var(--fond);
+  transition: transform 0.3s;
+}
+/* l'émoji grossit un peu au survol */
+.carte:hover .image { transform: scale(1.06); }
+
+.texte { padding: 18px 20px 22px; }
+.texte h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.texte p { margin: 0 0 12px; color: var(--texte-doux); line-height: 1.5; }
+.texte .prix { margin: 0; color: var(--accent); font-weight: bold; }
+
+/* ===== 6. Respect des personnes sensibles aux animations ===== */
+@media (prefers-reduced-motion: reduce) {
+  .carte { animation-duration: 0.01s; animation-delay: 0s !important; }
+  .carte:hover { transform: none; }
+}

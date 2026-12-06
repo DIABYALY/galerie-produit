@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galerie de produits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- En-tête : titre + bouton de thème -->
+  <header class="entete">
+    <h1>Notre sélection</h1>
+    <button id="bouton-theme" type="button" aria-label="Changer de thème">🌙 Mode foncé</button>
+  </header>
+
+  <!-- Les 3 cartes -->
+  <main class="galerie">
+
+    <article class="carte">
+      <div class="image" style="--fond: #f4c95d;">💡</div>
+      <div class="texte">
+        <h2>Lampe de bureau</h2>
+        <p>Lumière douce et réglable pour travailler le soir.</p>
+        <p class="prix">25 000 FCFA</p>
+      </div>
+    </article>
+
+    <article class="carte">
+      <div class="image" style="--fond: #7fc8a9;">🎒</div>
+      <div class="texte">
+        <h2>Sac à dos</h2>
+        <p>Solide et léger, avec une poche pour ordinateur.</p>
+        <p class="prix">18 000 FCFA</p>
+      </div>
+    </article>
+
+    <article class="carte">
+      <div class="image" style="--fond: #e58f8f;">☕</div>
+      <div class="texte">
+        <h2>Tasse isotherme</h2>
+        <p>Garde votre boisson chaude pendant plusieurs heures.</p>
+        <p class="prix">8 500 FCFA</p>
+      </div>
+    </article>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
